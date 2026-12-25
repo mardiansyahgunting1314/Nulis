@@ -45,6 +45,7 @@
     <string name="no_internet_body">Nulis tidak meminta izin internet sama sekali.</string>
     <string name="open_source_title">Open source</string>
     <string name="open_source_body">Kode sumbernya terbuka di GitHub dengan lisensi MIT.</string>
+    <string name="backup_note">Nulis tidak memakai internet. Jika backup Android di ponselmu aktif, Android dapat menyimpan salinan catatanmu ke akun Google-mu.</string>
     <string name="made_by">Dibuat oleh Mardiansyah Gunting</string>
     <string name="open_github">Buka GitHub</string>
     <string name="language">Bahasa</string>

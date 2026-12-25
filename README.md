@@ -23,7 +23,7 @@
 - **Mode gelap** mengikuti pengaturan ponsel
 - **Ponsel dan tablet**: satu aplikasi, tata letak menyesuaikan lebar layar
 - **Bahasa Indonesia dan Inggris**: mengikuti ponsel, atau pilih sendiri di intro dan halaman Tentang
-- **Offline**: tanpa akun, tanpa login, dan tanpa izin internet
+- **Offline**: tanpa akun, tanpa login, dan tanpa izin internet. Jika backup Android di ponselmu aktif, Android dapat menyimpan salinan catatanmu ke akun Google-mu
 
 ## Pasang
 
