@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- The first two strokes of an N... -->
+    <path
+        android:pathData="M38,71.5V38L70,71.5"
+        android:strokeWidth="9"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- ...and the pencil that is drawing it as the last. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,42.5H76V62L70,73.5L64,62z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,39.5V37a4,4 0 0 1 4,-4H72a4,4 0 0 1 4,4V39.5z" />
+</vector>

@@ -1,53 +1,65 @@
-# Nulis
+<p align="center"><img src="docs/icon.png" width="112" alt="Ikon Nulis"></p>
 
-Nulis is a small Android notes app written in Kotlin. Notes have a title and a description and are stored on the device in a SQLite database. Parts of the interface text are in Indonesian.
+<h1 align="center">Nulis</h1>
 
-## Features
+<p align="center">Aplikasi catatan Android yang sederhana, rapi, dan ramah.</p>
 
-- Note list shown as cards in a RecyclerView
-- Screen for adding a note, with validation that both fields are filled in
-- Screen for editing a note, opened after a confirmation dialog
-- Deleting a note after a confirmation dialog
-- Local storage through `SQLiteOpenHelper`
+<p align="center">
+  <img src="docs/list.png" width="230" alt="Daftar catatan">
+  <img src="docs/editor.png" width="230" alt="Menulis catatan">
+  <img src="docs/dark.png" width="230" alt="Mode gelap">
+</p>
 
-## Tech stack
+<p align="center"><img src="docs/tablet.png" width="560" alt="Nulis di tablet"></p>
 
-- Kotlin 1.7.20
-- Android Gradle Plugin 7.3.1, Gradle 7.4
-- XML layouts with ConstraintLayout 2.1.4
-- Material Components 1.8.0, AppCompat 1.6.0, Core KTX 1.7.0
-- SQLite
+## Fitur
 
-## Requirements
+- **Tersimpan otomatis**: cukup tulis lalu kembali, tanpa tombol simpan
+- **Pencarian** di judul dan isi catatan
+- **Sematkan** catatan penting di urutan teratas
+- **Enam pilihan warna** untuk membedakan catatan
+- **Hapus dengan aman**: ada tombol *Urungkan*
+- **Bagikan** catatan ke aplikasi lain
+- **Mode gelap** mengikuti pengaturan ponsel
+- **Ponsel dan tablet**: satu aplikasi, tata letak menyesuaikan lebar layar
+- **Bahasa Indonesia dan Inggris**: mengikuti ponsel, atau pilih sendiri di intro dan halaman Tentang
+- **Offline**: tanpa akun, tanpa login, dan tanpa izin internet
 
-- Android Studio with Android SDK 33
-- A JDK supported by Android Gradle Plugin 7.3 (JDK 11)
-- A device or emulator running Android 5.0 (API 21) or later
+## Pasang
 
-## Getting started
+Unduh APK dari [halaman Releases](https://github.com/mardiansyahgunting1314/Nulis/releases/latest), lalu buka di ponsel Android 5.0 atau lebih baru. Izinkan pemasangan dari sumber tidak dikenal bila diminta. Catatan dari v1.0.0 tetap ada setelah pembaruan.
 
-1. Clone the repository:
+## Untuk pengembang
 
-   ```bash
-   git clone https://github.com/mardiansyahgunting1314/Nulis.git
-   ```
+Kotlin 1.9, Material 3, View Binding, dan SQLite. Butuh JDK 17 dan Android SDK 34.
 
-2. Open the `Nulis` folder in Android Studio.
-3. Let Gradle sync, then run the `app` configuration.
-
-## Project structure
+```bash
+./gradlew assembleDebug              # build untuk pengembangan
+./gradlew testDebugUnitTest          # unit test
+./gradlew connectedDebugAndroidTest  # test database, butuh perangkat atau emulator
+./gradlew assembleRelease            # app/build/outputs/apk/release/app-release.apk
+```
 
 ```
-app/src/main/
-├── AndroidManifest.xml
-├── java/com/arboy/nulis/
-│   ├── MainActivity.kt          # Note list
-│   ├── AddNoteActivity.kt       # New note form
-│   ├── UpdateNoteActivity.kt    # Edit form
-│   ├── adapter/NoteAdapter.kt   # RecyclerView adapter
-│   ├── db/NoteRepository.kt     # Create, read, update and delete
-│   ├── db/DBOpenHelper.kt       # Database schema
-│   ├── model/NoteModel.kt
-│   └── utils/                   # Dialogs and table constants
-└── res/                         # Layouts, drawables, strings, themes
+app/src/main/java/com/arboy/nulis/
+├── MainActivity.kt   # Daftar dan pencarian catatan
+├── data/             # Model, database, dan repository
+└── ui/               # Intro, editor, halaman Tentang, pilihan bahasa, dan adapter daftar
 ```
+
+### Tanda tangan rilis
+
+Tanpa konfigurasi tambahan, build rilis ditandatangani dengan kunci debug lokal: cukup untuk pemakaian pribadi, tetapi tidak diterima Play Store. Untuk memakai kunci sendiri, buat `keystore.properties` di folder utama (berkas ini diabaikan git):
+
+```properties
+storeFile=nulis-release.jks
+storePassword=...
+keyAlias=nulis
+keyPassword=...
+```
+
+## Pembuat dan lisensi
+
+Dibuat oleh Mardiansyah Gunting, [github.com/mardiansyahgunting1314](https://github.com/mardiansyahgunting1314).
+
+Open source, [lisensi MIT](LICENSE).
