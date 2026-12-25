@@ -1,55 +1,55 @@
-<p align="center"><img src="docs/icon.png" width="112" alt="Ikon Nulis"></p>
+<p align="center"><img src="docs/icon.png" width="112" alt="Nulis icon"></p>
 
 <h1 align="center">Nulis</h1>
 
-<p align="center">Aplikasi catatan Android yang sederhana, rapi, dan ramah.</p>
+<p align="center">A simple, tidy and friendly notes app for Android.</p>
 
 <p align="center">
-  <img src="docs/list.png" width="230" alt="Daftar catatan">
-  <img src="docs/editor.png" width="230" alt="Menulis catatan">
-  <img src="docs/dark.png" width="230" alt="Mode gelap">
+  <img src="docs/list.png" width="230" alt="Note list">
+  <img src="docs/editor.png" width="230" alt="Writing a note">
+  <img src="docs/dark.png" width="230" alt="Dark mode">
 </p>
 
-<p align="center"><img src="docs/tablet.png" width="560" alt="Nulis di tablet"></p>
+<p align="center"><img src="docs/tablet.png" width="560" alt="Nulis on a tablet"></p>
 
-## Fitur
+## Features
 
-- **Tersimpan otomatis**: cukup tulis lalu kembali, tanpa tombol simpan
-- **Pencarian** di judul dan isi catatan
-- **Sematkan** catatan penting di urutan teratas
-- **Enam pilihan warna** untuk membedakan catatan
-- **Hapus dengan aman**: ada tombol *Urungkan*
-- **Bagikan** catatan ke aplikasi lain
-- **Mode gelap** mengikuti pengaturan ponsel
-- **Ponsel dan tablet**: satu aplikasi, tata letak menyesuaikan lebar layar
-- **Bahasa Indonesia dan Inggris**: mengikuti ponsel, atau pilih sendiri di intro dan halaman Tentang
-- **Offline**: tanpa akun, tanpa login, dan tanpa izin internet. Jika backup Android di ponselmu aktif, Android dapat menyimpan salinan catatanmu ke akun Google-mu
+- **Autosave**: write and go back, with no save button
+- **Search** in note titles and text
+- **Pin** important notes to the top
+- **Six colors** to tell notes apart
+- **Safe delete** with an *Undo* button
+- **Share** notes to other apps
+- **Dark mode** that follows the phone's setting
+- **Phone and tablet**: one app whose layout adapts to the screen width
+- **Indonesian and English**: follows the phone, or choose in the intro and on the About page
+- **Offline**: no account, no login and no internet permission. If Android backup is on, Android may save a copy of your notes to your Google account
 
-## Pasang
+## Install
 
-Unduh APK dari [halaman Releases](https://github.com/mardiansyahgunting1314/Nulis/releases/latest), lalu buka di ponsel Android 5.0 atau lebih baru. Izinkan pemasangan dari sumber tidak dikenal bila diminta. Catatan dari v1.0.0 tetap ada setelah pembaruan.
+Download the APK from the [Releases page](https://github.com/mardiansyahgunting1314/Nulis/releases/latest) and open it on a device with Android 5.0 or later. Allow installs from unknown sources if asked. Notes from v1.0.0 are kept after the update.
 
-## Untuk pengembang
+## Development
 
-Kotlin 1.9, Material 3, View Binding, dan SQLite. Butuh JDK 17 dan Android SDK 34.
+Kotlin 1.9, Material 3, View Binding and SQLite. Requires JDK 17 and Android SDK 34.
 
 ```bash
-./gradlew assembleDebug              # build untuk pengembangan
-./gradlew testDebugUnitTest          # unit test
-./gradlew connectedDebugAndroidTest  # test database, butuh perangkat atau emulator
+./gradlew assembleDebug              # development build
+./gradlew testDebugUnitTest          # unit tests
+./gradlew connectedDebugAndroidTest  # database tests, needs a device or emulator
 ./gradlew assembleRelease            # app/build/outputs/apk/release/app-release.apk
 ```
 
 ```
 app/src/main/java/com/arboy/nulis/
-├── MainActivity.kt   # Daftar dan pencarian catatan
-├── data/             # Model, database, dan repository
-└── ui/               # Intro, editor, halaman Tentang, pilihan bahasa, dan adapter daftar
+├── MainActivity.kt   # Note list and search
+├── data/             # Model, database and repository
+└── ui/               # Intro, editor, About page, language picker and list adapter
 ```
 
-### Tanda tangan rilis
+### Release signing
 
-Tanpa konfigurasi tambahan, build rilis ditandatangani dengan kunci debug lokal: cukup untuk pemakaian pribadi, tetapi tidak diterima Play Store. Untuk memakai kunci sendiri, buat `keystore.properties` di folder utama (berkas ini diabaikan git):
+Without extra configuration, release builds are signed with the local debug key. That is enough for personal use, but the Play Store does not accept it. To use your own key, create `keystore.properties` in the root folder (git ignores this file):
 
 ```properties
 storeFile=nulis-release.jks
@@ -58,8 +58,8 @@ keyAlias=nulis
 keyPassword=...
 ```
 
-## Pembuat dan lisensi
+## Author and license
 
-Dibuat oleh Mardiansyah Gunting, [github.com/mardiansyahgunting1314](https://github.com/mardiansyahgunting1314).
+Created by Mardiansyah Gunting, [github.com/mardiansyahgunting1314](https://github.com/mardiansyahgunting1314).
 
-Open source, [lisensi MIT](LICENSE).
+Open source under the [MIT License](LICENSE).
