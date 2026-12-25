@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="page_padding">96dp</dimen>
+    <dimen name="editor_padding">56dp</dimen>
+    <dimen name="list_inset">16dp</dimen>
+    <integer name="note_columns">3</integer>
+</resources>

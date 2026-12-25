@@ -1,16 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="red">#FF0000</color>
-    <color name="green">#4CAF50</color>
+    <color name="brand_ink">#2B45B8</color>
+    <color name="brand_mango">#FFB627</color>
 
+    <color name="primary">#2B45B8</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_inverse">#B7C4FF</color>
+    <color name="selected">#D8E0FF</color>
+    <color name="background">#F3F5FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text">#171C33</color>
+    <color name="text_muted">#565D78</color>
+    <color name="outline">#D5DAEA</color>
+    <color name="fab">#FFB627</color>
+    <color name="on_fab">#2A1C00</color>
 
-    <color name="orange">#CC4A21</color>
-    <color name="gray">#212121</color>
+    <color name="note_default">#FFFFFF</color>
+    <color name="note_yellow">#FFEFC2</color>
+    <color name="note_green">#D6F1DF</color>
+    <color name="note_blue">#D8E6FF</color>
+    <color name="note_pink">#FFDDE3</color>
+    <color name="note_purple">#E8DEFC</color>
+
+    <!-- Old Android versions always draw white system bar icons. -->
+    <color name="status_bar">#171C33</color>
+    <color name="navigation_bar">#171C33</color>
 </resources>

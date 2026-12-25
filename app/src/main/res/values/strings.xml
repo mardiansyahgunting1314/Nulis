@@ -1,9 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nulis</string>
-    <string name="new_title">Judul Catatan</string>
-    <string name="new_description">Catat di Sini ......</string>
-    <string name="create">Buat</string>
-    <string name="decription">Deskripsi</string>
-    <string name="enter_updated_description">Ubah Catatan .....</string>
-    <string name="enter_updated_title">Ubah Judul Catatan .....</string>
+    <string name="app_name" translatable="false">Nulis</string>
+    <string name="author_url" translatable="false">https://github.com/mardiansyahgunting1314</string>
+    <string name="indonesian" translatable="false">Indonesia</string>
+    <string name="english" translatable="false">English</string>
+    <string name="tagline">A place for all your ideas</string>
+    <plurals name="note_count">
+        <item quantity="one">%d note</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
+    <string name="search_hint">Search notes</string>
+    <string name="clear_search">Clear search</string>
+    <string name="new_note">New note</string>
+    <string name="empty_title">No notes yet</string>
+    <string name="empty_body">Tap “New note” to start writing.</string>
+    <string name="no_results_title">Nothing found</string>
+    <string name="no_results_body">Try searching for another word.</string>
+
+    <string name="back">Back</string>
+    <string name="title_hint">Title</string>
+    <string name="body_hint">Write something…</string>
+    <string name="last_edited">Last edited %s</string>
+    <string name="saving">Saving…</string>
+    <string name="saved">Saved</string>
+    <string name="pin">Pin</string>
+    <string name="unpin">Unpin</string>
+    <string name="pinned">Pinned</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="undo">Undo</string>
+    <string name="note_deleted">Note deleted</string>
+    <string name="empty_note_discarded">Empty note discarded</string>
+    <string name="nothing_to_share">Write something to share first</string>
+
+    <string name="color_default">No colour</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Purple</string>
+
+    <string name="about">About</string>
+    <string name="version">Version %s</string>
+    <string name="intro_title">Welcome to Nulis</string>
+    <string name="intro_start">Start writing</string>
+    <string name="offline_title">Fully offline</string>
+    <string name="offline_body">Your notes are stored on this phone. No account, no login.</string>
+    <string name="no_internet_title">No internet</string>
+    <string name="no_internet_body">Nulis does not ask for internet permission at all.</string>
+    <string name="open_source_title">Open source</string>
+    <string name="open_source_body">The source code is on GitHub under the MIT License.</string>
+    <string name="backup_note">Nulis does not use the internet. If Android backup is on, Android may save a copy of your notes to your Google account.</string>
+    <string name="made_by">Made by Mardiansyah Gunting</string>
+    <string name="open_github">Open GitHub</string>
+    <string name="language">Language</string>
+    <!-- Tells the language switch which translation is in use. -->
+    <string name="language_tag">en</string>
 </resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Tempat untuk semua idemu</string>
+    <plurals name="note_count">
+        <item quantity="other">%d catatan</item>
+    </plurals>
+    <string name="search_hint">Cari catatan</string>
+    <string name="clear_search">Hapus pencarian</string>
+    <string name="new_note">Catatan baru</string>
+    <string name="empty_title">Belum ada catatan</string>
+    <string name="empty_body">Ketuk “Catatan baru” untuk mulai menulis.</string>
+    <string name="no_results_title">Tidak ditemukan</string>
+    <string name="no_results_body">Coba cari dengan kata lain.</string>
+
+    <string name="back">Kembali</string>
+    <string name="title_hint">Judul</string>
+    <string name="body_hint">Tulis sesuatu…</string>
+    <string name="last_edited">Terakhir diubah %s</string>
+    <string name="saving">Menyimpan…</string>
+    <string name="saved">Tersimpan</string>
+    <string name="pin">Sematkan</string>
+    <string name="unpin">Lepas sematan</string>
+    <string name="pinned">Disematkan</string>
+    <string name="share">Bagikan</string>
+    <string name="delete">Hapus</string>
+    <string name="undo">Urungkan</string>
+    <string name="note_deleted">Catatan dihapus</string>
+    <string name="empty_note_discarded">Catatan kosong dibuang</string>
+    <string name="nothing_to_share">Tulis sesuatu dulu untuk dibagikan</string>
+
+    <string name="color_default">Tanpa warna</string>
+    <string name="color_yellow">Kuning</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_pink">Merah muda</string>
+    <string name="color_purple">Ungu</string>
+
+    <string name="about">Tentang</string>
+    <string name="version">Versi %s</string>
+    <string name="intro_title">Selamat datang di Nulis</string>
+    <string name="intro_start">Mulai menulis</string>
+    <string name="offline_title">Sepenuhnya offline</string>
+    <string name="offline_body">Catatanmu disimpan di ponsel ini. Tanpa akun, tanpa login.</string>
+    <string name="no_internet_title">Tanpa internet</string>
+    <string name="no_internet_body">Nulis tidak meminta izin internet sama sekali.</string>
+    <string name="open_source_title">Open source</string>
+    <string name="open_source_body">Kode sumbernya terbuka di GitHub dengan lisensi MIT.</string>
+    <string name="backup_note">Nulis tidak memakai internet. Jika backup Android di ponselmu aktif, Android dapat menyimpan salinan catatanmu ke akun Google-mu.</string>
+    <string name="made_by">Dibuat oleh Mardiansyah Gunting</string>
+    <string name="open_github">Buka GitHub</string>
+    <string name="language">Bahasa</string>
+    <!-- Tells the language switch which translation is in use. -->
+    <string name="language_tag">id</string>
+</resources>
