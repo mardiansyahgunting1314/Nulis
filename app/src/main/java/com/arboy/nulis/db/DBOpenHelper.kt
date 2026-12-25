@@ -1,13 +1,9 @@
 package com.arboy.nulis.db
 
-import android.content.ContentValues
 import android.content.Context
-import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.provider.BaseColumns
-import android.util.Log
-import com.arboy.nulis.model.NoteModel
 import com.arboy.nulis.utils.COLUMN_NAME_DESCRIPTION
 import com.arboy.nulis.utils.COLUMN_NAME_TITLE
 import com.arboy.nulis.utils.TABLE_NAME
@@ -47,69 +43,5 @@ class DBOpenHelper(context: Context) : SQLiteOpenHelper(
     override fun onDowngrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
         onUpgrade(db, oldVersion, newVersion)
     }
-
-    fun addNote(title: String, description: String) {
-
-        val db = this.writableDatabase
-        val values = ContentValues().apply {
-            put(COLUMN_NAME_TITLE, title)
-            put(COLUMN_NAME_DESCRIPTION, description)
-        }
-        db?.insert(TABLE_NAME, null, values)
-        db.close()
-
-    }
-
-    fun readNotes(): MutableList<NoteModel> {
-
-        val db = this.readableDatabase
-        val cursorNotes: Cursor = db.rawQuery("SELECT * FROM $TABLE_NAME", null)
-        val notesList: MutableList<NoteModel> = mutableListOf()
-
-        if (cursorNotes.moveToFirst()) {
-            do {
-                Log.d("DPOpenHelper", cursorNotes.getString(0))
-                notesList.add(
-                    NoteModel(
-                        cursorNotes.getInt(0),
-                        cursorNotes.getString(1),
-                        cursorNotes.getString(2)
-                    )
-                )
-            } while (cursorNotes.moveToNext())
-        }
-        cursorNotes.close()
-        return notesList
-
-    }
-
-    fun updateNote(id: String, title: String, description: String) {
-
-        val db = this.writableDatabase
-        val values = ContentValues().apply {
-            put(COLUMN_NAME_TITLE, title)
-            put(COLUMN_NAME_DESCRIPTION, description)
-        }
-        try {
-            db?.update(TABLE_NAME, values, "_id = ?", arrayOf(id))
-            db.close()
-        } catch (e: Exception) {
-            Log.d("DBOpenHelper", e.message.toString())
-        }
-
-    }
-
-    fun deleteNote(id: String) {
-
-        val db = this.writableDatabase
-        try {
-            db?.delete(TABLE_NAME, "_id = ?", arrayOf(id))
-            db.close()
-        } catch (e: Exception) {
-            Log.d("DBOpenHelper", e.message.toString())
-        }
-
-    }
-
 
 }

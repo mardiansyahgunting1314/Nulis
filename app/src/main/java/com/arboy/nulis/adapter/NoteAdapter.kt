@@ -14,7 +14,8 @@ import com.arboy.nulis.utils.DialogBox
 class NoteAdapter(
 
     private val context: Context,
-    private val dataSet: List<NoteModel>
+    private val dataSet: List<NoteModel>,
+    private val dialog: DialogBox
 
 ) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 
@@ -38,7 +39,6 @@ class NoteAdapter(
 
     override fun onBindViewHolder(holder: NoteViewHolder, position: Int) {
 
-        val dialog = DialogBox()
         val item = dataSet[position]
 
         holder.textTitle.text = item.title

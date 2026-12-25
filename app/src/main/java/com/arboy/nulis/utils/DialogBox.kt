@@ -1,21 +1,19 @@
 package com.arboy.nulis.utils
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.provider.BaseColumns
-import android.util.Log
 import android.widget.Toast
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.arboy.nulis.MainActivity
 import com.arboy.nulis.R
 import com.arboy.nulis.UpdateNoteActivity
-import com.arboy.nulis.db.DBOpenHelper
+import com.arboy.nulis.db.NoteRepository
 import com.arboy.nulis.model.NoteModel
 
-class DialogBox {
-
-    private val TAG = "DialogBox"
+class DialogBox(
+    private val noteRepository: NoteRepository,
+    private val onNoteDeleted: () -> Unit
+) {
 
     fun editDialog(context: Context, note: NoteModel) {
 
@@ -23,10 +21,6 @@ class DialogBox {
         dialog.setTitle("Edit")
         dialog.setMessage("Do you want to update?")
         dialog.setIcon(R.drawable.ic_baseline_edit_24)
-
-        Log.d(TAG, note.id.toString())
-        Log.d(TAG, note.title)
-        Log.d(TAG, note.description)
 
         dialog.setPositiveButton("Update") { _, _ ->
 
@@ -36,7 +30,6 @@ class DialogBox {
                 putExtra(COLUMN_NAME_DESCRIPTION, note.description)
             }
             context.startActivity(intent)
-            (context as Activity).finish()
 
         }
 
@@ -51,8 +44,6 @@ class DialogBox {
 
     fun deleteDialog(context: Context, note: NoteModel) {
 
-        val dbOpenHelper = DBOpenHelper(context)
-
         val dialog = MaterialAlertDialogBuilder(context)
         dialog.setTitle("Delete")
         dialog.setMessage("Do you really want to delete?")
@@ -60,14 +51,10 @@ class DialogBox {
 
         dialog.setPositiveButton("Delete") { _, _ ->
 
-            Log.d(TAG, note.id.toString())
-            dbOpenHelper.deleteNote(note.id.toString())
+            noteRepository.deleteNote(note.id.toString())
 
             Toast.makeText(context, "Deleted!", Toast.LENGTH_SHORT).show()
-
-            val intent = Intent(context, MainActivity::class.java)
-            context.startActivity(intent)
-            (context as Activity).finish()
+            onNoteDeleted()
 
         }
 

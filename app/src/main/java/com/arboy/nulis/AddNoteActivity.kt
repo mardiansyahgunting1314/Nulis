@@ -1,12 +1,11 @@
 package com.arboy.nulis
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.textfield.TextInputLayout
-import com.arboy.nulis.db.DBOpenHelper
+import com.arboy.nulis.db.NoteRepository
 
 class AddNoteActivity : AppCompatActivity() {
 
@@ -14,7 +13,7 @@ class AddNoteActivity : AppCompatActivity() {
     private lateinit var etTitle: TextInputLayout
     private lateinit var etDescription: TextInputLayout
     private lateinit var fabSend: FloatingActionButton
-    private val dbOpenHelper = DBOpenHelper(this)
+    private val noteRepository by lazy { NoteRepository(this) }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,13 +45,11 @@ class AddNoteActivity : AppCompatActivity() {
         }
 
         if (notEmpty()) {
-            dbOpenHelper.addNote(
+            noteRepository.addNote(
                 etTitle.editText?.text.toString(),
                 etDescription.editText?.text.toString()
             )
             Toast.makeText(this, "Added", Toast.LENGTH_SHORT).show()
-            val intentToMainActivity = Intent(this, MainActivity::class.java)
-            startActivity(intentToMainActivity)
             finish()
         }
 
